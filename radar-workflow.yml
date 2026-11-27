@@ -1,0 +1,47 @@
+name: Job radar
+
+on:
+  schedule:
+    # Every day 02:17 UTC = 07:47 India time. (GitHub can start scheduled runs a few hours late.)
+    # The trackers it reads update all day; daily keeps you within a day of a new opening.
+    - cron: "17 2 * * *"
+  workflow_dispatch: {}   # adds the "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write   # save data/jobs.json back to the repo
+  issues: write     # weekly summary issue (GitHub emails it to you)
+
+concurrency:
+  group: job-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the radar
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python radar.py
+
+      - name: Save the results
+        run: |
+          git config user.name "job-radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data state
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git commit -m "Radar update $(date -u +%Y-%m-%d)"
+            git pull --rebase --autostash || true
+            git push
+          fi

@@ -1,0 +1,145 @@
+JOB RADAR - SETUP (about 10 minutes, once)
+==========================================
+
+What it is
+----------
+A free robot on GitHub that runs every morning (India time). It collects
+internships, apprenticeships, fellowships, research roles and entry-level jobs in
+India or remote, labels each one Good chance / Stretch / Needs experience for a
+2028-batch student, checks the official pages of your programs for changes, and
+saves the result to data/jobs.json in your repo. The Levelling System app reads
+that file (Applications -> Job radar). It does not need Claude and costs nothing.
+
+Nothing in this folder runs on your laptop. It all goes into your GitHub repo.
+
+
+Step 1. Make the repo
+---------------------
+1. Go to github.com and sign up (free), or sign in.
+2. Press the + at the top right -> New repository.
+3. Repository name: job-radar
+4. Choose Public. (Public keeps the robot free and lets the app read the results.
+   Only job listings go into it, never your study progress.)
+5. Don't tick "Add a README". Press Create repository.
+
+
+Step 2. Put these files in it (pick ONE way)
+--------------------------------------------
+Way A (easiest): tell Claude "my repo is YOUR-NAME/job-radar" and it pushes the
+files for you. GitHub will ask you to approve access once.
+
+Way B (by hand):
+1. On the new repo page, click the link "uploading an existing file".
+2. Open this job-radar folder in File Explorer, select everything inside it
+   (Ctrl+A) and drag it onto the GitHub page. Press Commit changes.
+3. Add the daily schedule. GitHub only runs it from a folder called
+   .github/workflows, so create it there:
+   Add file -> Create new file. In the name box type
+       .github/workflows/radar.yml
+   (the slashes make the folders). Open radar-workflow.yml from this folder
+   in Notepad, press Ctrl+A then Ctrl+C, click in GitHub's big box and press
+   Ctrl+V. Press Commit changes.
+4. Check: the repo's Actions tab now lists "Job radar".
+
+
+Step 3 (optional). Adzuna India job search key
+-----------------------------------------------
+Without this the radar still works (about 60 company job boards, the
+GitHub internship lists, remote boards and the page checks). With it, it
+also searches Adzuna India.
+1. In your Adzuna developer account, open "your application". Copy the
+   Application ID and the Application Key.
+2. In your repo: Settings -> Secrets and variables -> Actions ->
+   New repository secret.
+   Name: ADZUNA_APP_ID   Secret: (your Application ID)   -> Add secret
+   Again: ADZUNA_APP_KEY  Secret: (your Application Key)  -> Add secret
+Never paste these keys anywhere else, including chats or radar_config.json
+(the repo is public; Secrets are not).
+Adzuna's free "Pending Activation" plan has only 25 test calls in total, so
+the radar uses 2 a week (taking turns through its searches): about 3 months.
+Don't add a card unless you decide to pay for a plan.
+
+
+Step 4. Run it once
+-------------------
+1. In your repo, open the Actions tab. If GitHub asks, press
+   "I understand my workflows, go ahead and enable them".
+2. Click Job radar on the left -> Run workflow -> Run workflow.
+3. Wait until the run shows a green tick: usually 5-15 minutes, because
+   it checks thousands of company job boards.
+   (A red cross? Click it to see which step failed. Most often it's a typo in
+   radar_config.json after editing it.)
+4. The repo now has a data folder with jobs.json. GitHub also opens an issue
+   called "Job radar ...: first run". GitHub usually emails new issues to you
+   (check Settings -> Notifications if it doesn't).
+
+
+Step 5. Connect the app
+-----------------------
+In the Levelling System app: Applications -> Job radar -> type
+YOUR-NAME/job-radar -> Save. The listings appear straight away.
+
+
+Every week after that
+---------------------
+Nothing to do. The robot runs every day at about 7:45 am India time
+(GitHub sometimes starts scheduled runs a few hours late). The app checks for
+new results by itself when you open it, and Today shows "N new listings".
+
+Want a check right now (say a company posts in February)?
+App: Applications -> Job radar -> "Run it now on GitHub" -> Run workflow,
+wait until it finishes, then press "Check for new jobs".
+
+
+Changing what it looks for (radar_config.json)
+-----------------------------------------------
+Open radar_config.json in your repo and press the pencil icon to edit.
+- profile: which roles count as yours. ML/AI has weight 3 (shown first,
+  marked "strong fit"), data and software weight 2, "other software"
+  (frontend, mobile, devops, security) weight 1. Listings below min_weight
+  are dropped. Add keywords to a role, or set min_weight to 1 to see more.
+  "avoid" drops titles such as QA or support unless they mention ML/AI.
+  "skills" are shown on each card when the post mentions them.
+- sources: one entry per feed. Set "enabled": false to pause one.
+  * greenhouse / lever / ashby / smartrecruiters / recruitee: company job
+    boards. Add a company by the name in its careers URL:
+    job-boards.greenhouse.io/NAME, jobs.lever.co/NAME, jobs.ashbyhq.com/NAME,
+    jobs.smartrecruiters.com/NAME, NAME.recruitee.com
+  * github_json: a JSON job list in a GitHub repo (use "preset": "simplify"
+    for SimplifyJobs-style lists, or a "fields" map).
+  * github_markdown: job tables in a README-style file.
+  * json_url: any public JSON job feed that needs no key.
+  * watch_links: a markdown list of programs whose pages get checked.
+  * adzuna: the India search (calls_per_run, queries).
+  {Y} in a repo name means this year and next year.
+- sweep / registries: the discovery sweep. It reads the board lists other
+  trackers keep (zshah101, career-ops: ~20,000 company boards) and checks
+  each board about once every "days" days; boards with a match are checked
+  daily. Set "enabled": false under sweep to turn it off, or "workday":
+  false to skip big-company Workday sites.
+- include_abroad: true also keeps roles outside India.
+- batch_year: your graduation year (2028).
+The app's "Radar sources" list shows any source that failed and why.
+Keep the quotes, commas and brackets as they are. Press Commit changes, then
+Run workflow to test it.
+
+
+If it stops running
+-------------------
+GitHub pauses scheduled runs in a repo with no activity for 60 days. The radar
+saves a small file every run to stay active. If the app says the radar hasn't
+run for 3+ days: Actions tab -> Job radar -> Enable workflow (if shown) ->
+Run workflow.
+
+
+Files in this folder
+--------------------
+radar.py                    the robot (Python, standard library only)
+radar_config.json           your settings
+watch_pages.json            official program pages it checks for changes
+radar-workflow.yml          the daily schedule and the Run workflow button
+                            (on GitHub it lives at .github/workflows/radar.yml)
+SETUP.txt / README.md       these instructions
+After the first run your repo also has:
+data/jobs.json              what the app reads
+state/                      what it has already seen (to spot new listings)

@@ -1,0 +1,112 @@
+[
+ {
+  "id": "srfp",
+  "name": "Science Academies Summer Research Fellowship (SRFP 2027)",
+  "url": "https://webjapps.ias.ac.in/fellowship2027/application_instructions.jsp"
+ },
+ {
+  "id": "surge",
+  "name": "IIT Kanpur SURGE 2027",
+  "url": "https://surge.iitk.ac.in"
+ },
+ {
+  "id": "iitm",
+  "name": "IIT Madras Summer Fellowship Programme (SFP 2027)",
+  "url": "https://sfp.iitm.ac.in"
+ },
+ {
+  "id": "epfl",
+  "name": "Summer@EPFL 2027 (Switzerland)",
+  "url": "https://summer.epfl.ch"
+ },
+ {
+  "id": "eth",
+  "name": "ETH Zurich Student Summer Research Fellowship (SSRF 2027)",
+  "url": "https://inf.ethz.ch/studies/summer-research-fellowship.html"
+ },
+ {
+  "id": "charpak",
+  "name": "France Excellence Charpak Summer Training Scholarship",
+  "url": "https://inde.campusfrance.org/node/96"
+ },
+ {
+  "id": "utrip",
+  "name": "University of Tokyo Research Internship Program (UTRIP 2027)",
+  "url": "https://www.s.u-tokyo.ac.jp/en/utrip/"
+ },
+ {
+  "id": "utsip",
+  "name": "University of Tokyo UTSIP Kashiwa 2027",
+  "url": "https://www.k.u-tokyo.ac.jp/en/"
+ },
+ {
+  "id": "oist",
+  "name": "OIST Research Internship (Okinawa), Fall 2027 round",
+  "url": "https://www.oist.jp/admissions/research-internship/apply-research-internship"
+ },
+ {
+  "id": "ntugcf",
+  "name": "NTU Singapore Global Connect Fellowship (2027)",
+  "url": "https://www.ntu.edu.sg/about-us/global/global-connect-fellowship"
+ },
+ {
+  "id": "sipga",
+  "name": "A*STAR Singapore International Pre-Graduate Award (SIPGA)",
+  "url": "https://www.a-star.edu.sg/Scholarships/for-undergraduate-studies/singapore-international-pre-graduate-award-sipga"
+ },
+ {
+  "id": "teep",
+  "name": "Taiwan Experience Education Program (TEEP)",
+  "url": "https://teep.studyintaiwan.org"
+ },
+ {
+  "id": "cuhk",
+  "name": "CUHK Summer Undergraduate Research Programme (SURP)",
+  "url": "https://www.summer.cuhk.edu.hk/surp/"
+ },
+ {
+  "id": "korea",
+  "name": "KAIST research labs (lab by lab)",
+  "url": "https://visualai.kaist.ac.kr/internship/"
+ },
+ {
+  "id": "vinuni",
+  "name": "VinUniversity (Hanoi) research internships · VinUni-CAIR AI Residency",
+  "url": "https://cair.vinuni.edu.vn"
+ },
+ {
+  "id": "viterbi",
+  "name": "IUSSTF–USC Viterbi summer research program",
+  "url": "https://iusstf.org/iusstf-viterbi-program"
+ },
+ {
+  "id": "snbose",
+  "name": "S.N. Bose Scholars Program (US universities)",
+  "url": "https://iusstf.org/s-n-bose-scholars-program"
+ },
+ {
+  "id": "mitacs",
+  "name": "Mitacs Globalink Research Internship (AICTE–Mitacs)",
+  "url": "https://www.mitacs.ca/our-programs/globalink-research-internship-students/"
+ },
+ {
+  "id": "anu",
+  "name": "ANU Future Research Talent (FRT) awards",
+  "url": "https://science.anu.edu.au/study/scholarships/future-research-talent-awards-india"
+ },
+ {
+  "id": "lfx",
+  "name": "LFX Mentorship, spring term (open source, paid)",
+  "url": "https://mentorship.lfx.linuxfoundation.org"
+ },
+ {
+  "id": "gsoc",
+  "name": "Google Summer of Code 2027",
+  "url": "https://summerofcode.withgoogle.com"
+ },
+ {
+  "id": "msri",
+  "name": "Microsoft Research India: research internships · Research Fellows",
+  "url": "https://www.microsoft.com/en-us/research/academic-program/research-fellows-program-at-microsoft-research-india/"
+ }
+]

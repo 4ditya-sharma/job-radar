@@ -1,0 +1,205 @@
+{
+ "_help": "Settings for your job radar. Edit on GitHub (pencil icon), commit, then Actions -> Job radar -> Run workflow to test. Each entry in 'sources' is one feed; set \"enabled\": false to pause it. Your Adzuna keys never go in this file: they live in the repo's Secrets.",
+ "batch_year": 2028,
+ "include_abroad": false,
+ "include_hardware": false,
+ "drop_unpaid": true,
+ "weekly_issue": true,
+ "max_jobs": 700,
+ "aggregator_max_age_days": 45,
+ "list_max_age_days": 120,
+ "parallel": 8,
+ "issue_every_days": 7,
+ "sweep": {
+  "_help": "Discovery sweep: polls the company job boards that other trackers have collected (see 'registries') and keeps India/remote roles that fit your profile. Each board is checked about once every 'days' days in daily slices; boards where a matching role was found are checked every day for 'hot_days'. Broken boards are skipped automatically for a while.",
+  "enabled": true,
+  "days": 7,
+  "hot_days": 60,
+  "max_boards_per_run": 4000,
+  "threads": 12,
+  "workday": true,
+  "registry_refresh_days": 7
+ },
+ "registries": [
+  {
+   "name": "zshah101 board registry",
+   "format": "zshah101",
+   "url": "https://raw.githubusercontent.com/zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships/main/data/companies.json",
+   "link": "https://github.com/zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships",
+   "_help": "5,500+ company boards that zshah101's tracker polls every 30 minutes (it keeps only US roles; this radar keeps India and remote ones). MIT licence."
+  },
+  {
+   "name": "career-ops employer registry",
+   "format": "career-ops",
+   "repo": "career-ops-hq/career-ops",
+   "branch": "main",
+   "dir": "employers/boards",
+   "ats": ["greenhouse", "lever", "ashby", "smartrecruiters", "recruitee", "workday"],
+   "_help": "Community list of ~42,000 employer job boards (CC BY 4.0). Only the job-board types this radar can read are used."
+  }
+ ],
+ "profile": {
+  "_help": "Your roles. A listing is kept only if its title (or, for vague titles, its description) matches a role with weight >= min_weight. Weight 3 = your main goal (ranked first). Add words to a role's keywords, or set min_weight to 1 to also see 'Other software' roles. 'avoid' drops titles like QA or support unless they also mention ML/AI. 'skills' are shown on each listing when the post mentions them.",
+  "min_weight": 2,
+  "roles": [
+   {
+    "key": "ml",
+    "label": "ML / AI",
+    "weight": 3,
+    "keywords": ["machine learning", "ml", "ai", "a.i.", "artificial intelligence", "deep learning", "nlp", "natural language", "computer vision", "llm*", "genai", "gen ai", "generative", "data scien*", "mlops", "applied scien*", "research scien*", "research engineer", "research intern", "ai research", "reinforcement learning", "neural", "agentic", "ai agent*", "speech", "recommend*", "foundation model*", "model training"]
+   },
+   {
+    "key": "data",
+    "label": "Data",
+    "weight": 2,
+    "keywords": ["data analy*", "data engineer*", "analytics", "data intern", "data", "analyst", "business intelligence", "quantitative", "quant", "statistic*"]
+   },
+   {
+    "key": "swe",
+    "label": "Software (your DSA track)",
+    "weight": 2,
+    "keywords": ["software", "sde", "swe", "developer", "backend", "back-end", "back end", "full stack", "full-stack", "fullstack", "python", "c++", "golang", "java", "engineering intern", "intern, engineering", "engineer intern", "engineer", "engineering", "platform", "infrastructure", "distributed", "systems", "algorithm*", "programmer", "coding", "technology intern", "tech intern", "member of technical staff", "mts"]
+   },
+   {
+    "key": "other",
+    "label": "Other software",
+    "weight": 1,
+    "keywords": ["frontend", "front-end", "front end", "ui developer", "ui engineer", "web developer", "web", "mobile", "android", "ios", "flutter", "react", "devops", "sre", "site reliability", "cloud", "security", "cyber", "blockchain", "game", "unity", "embedded", "salesforce developer", "developer advocacy", "developer relations", "devrel", "advocate"]
+   }
+  ],
+  "avoid": ["qa", "quality assurance", "test engineer", "testing", "tester", "sdet", "technical support", "it support", "help desk", "helpdesk", "desktop support", "support engineer", "sap", "salesforce", "servicenow", "network engineer", "network admin*", "system admin*", "sysadmin", "business analyst", "product manag*", "program manag*", "project manag*", "scrum", "technical writer", "documentation", "solutions consultant", "presales", "pre-sales", "sales engineer", "implementation", "customer"],
+  "skills": [
+   ["Python", "python"],
+   ["C++", "c++", "cpp"],
+   ["SQL", "sql"],
+   ["NumPy", "numpy"],
+   ["pandas", "pandas"],
+   ["scikit-learn", "scikit-learn", "sklearn", "scikit learn"],
+   ["PyTorch", "pytorch", "torch"],
+   ["TensorFlow", "tensorflow", "keras"],
+   ["Hugging Face", "hugging face", "huggingface", "transformers"],
+   ["LLMs", "llm*", "large language model*"],
+   ["LangChain", "langchain", "llamaindex", "llama index"],
+   ["RAG", "rag", "retrieval augmented"],
+   ["NLP", "nlp", "natural language"],
+   ["Computer vision", "computer vision", "opencv"],
+   ["Statistics", "statistic*", "probability"],
+   ["DSA", "data structures", "algorithms", "dsa", "competitive programming"],
+   ["ML basics", "regression", "classification", "machine learning"],
+   ["Deep learning", "deep learning", "neural network*", "cnn", "transformer"],
+   ["Git", "git", "github"],
+   ["Linux", "linux"],
+   ["Jupyter", "jupyter", "colab"]
+  ]
+ },
+ "sources": [
+  {
+   "type": "greenhouse",
+   "_help": "Company boards: job-boards.greenhouse.io/NAME",
+   "boards": ["razorpaysoftwareprivatelimited", "groww", "inmobi", "hackerrank", "observeai", "sigmoid", "glance", "cloudsek", "devrev", "enterpret", "karya", "workato", "rubrik", "databricks", "mongodb", "mdbgeneralreferrals", "druva", "harnessinc", "couchbaseinc", "zscaler", "sumologic", "gleanwork", "doordashindia", "agoda", "airbnb", "stripe", "twilio", "okta", "samsara", "smartsheet", "coinbase", "elastic", "gitlab", "anthropic", "wise"]
+  },
+  {
+   "type": "lever",
+   "_help": "Company boards: jobs.lever.co/NAME",
+   "boards": ["cred", "meesho", "paytm", "fampay", "epifi", "zeta", "Sprinto", "stable-money1", "mindtickle", "hevodata", "aeratechnology"]
+  },
+  {
+   "type": "ashby",
+   "_help": "Company boards: jobs.ashbyhq.com/NAME",
+   "boards": ["sarvam", "atlan", "composio", "ema", "kong", "skyflow", "snowflake", "notion"]
+  },
+  {
+   "type": "smartrecruiters",
+   "_help": "Company boards: jobs.smartrecruiters.com/NAME",
+   "boards": ["freshworks", "uber", "ixigo"]
+  },
+  {
+   "type": "recruitee",
+   "_help": "Company boards: NAME.recruitee.com",
+   "boards": ["lenskartcareers"]
+  },
+  {
+   "type": "amazon",
+   "name": "Amazon jobs (India)",
+   "queries": ["intern", "university"],
+   "country": "IND",
+   "_help": "amazon.jobs public search; keeps roles in India (many SDE and applied-science internships)."
+  },
+  {
+   "type": "github_markdown",
+   "name": "speedyapply international internships",
+   "repo": "speedyapply/{Y}-SWE-College-Jobs",
+   "branch": "main",
+   "path": "INTERN_INTL.md",
+   "_help": "Markdown job tables in a GitHub repo. Has India internships (Bengaluru, Pune, Chennai, remote India)."
+  },
+  {
+   "type": "github_json",
+   "name": "SimplifyJobs internship list",
+   "repo": "SimplifyJobs/Summer{Y}-Internships",
+   "branch": "dev",
+   "path": ".github/scripts/listings.json",
+   "preset": "simplify"
+  },
+  {
+   "type": "github_json",
+   "name": "vanshb03 internship list",
+   "repo": "vanshb03/Summer{Y}-Internships",
+   "branch": "dev",
+   "path": ".github/scripts/listings.json",
+   "preset": "simplify"
+  },
+  {
+   "type": "github_json",
+   "name": "zshah101 automated internship list",
+   "repo": "zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships",
+   "branch": "main",
+   "path": "data/jobs.json",
+   "items": "values",
+   "fields": {
+    "id": "id",
+    "title": "title",
+    "company": "company",
+    "locations": "location",
+    "url": "url",
+    "posted": "posted_at",
+    "active": "is_open",
+    "dept": "category"
+   },
+   "_help": "Mostly US roles; useful with include_abroad. The repo name has fixed years, so update it when a new season's list appears."
+  },
+  {
+   "type": "remotive",
+   "searches": ["intern", "junior", "graduate"]
+  },
+  {
+   "type": "adzuna",
+   "country": "in",
+   "calls_per_run": 2,
+   "max_days_old": 30,
+   "results_per_page": 50,
+   "_help": "India-wide job search. Needs ADZUNA_APP_ID and ADZUNA_APP_KEY repository secrets. Each search uses 1 call; calls_per_run searches run once every 'every_days' days (in between, last results are reused), taking turns through the list. Adzuna's 'Pending Activation' plan gives 25 test calls in total, so 2 a week lasts about 3 months; raise it only if your account shows a bigger plan.",
+   "queries": ["machine learning intern", "data science intern", "AI intern", "deep learning intern", "python developer intern", "software engineer intern", "research intern computer science", "machine learning fresher", "data analyst intern", "NLP intern", "computer vision intern", "graduate apprentice software"],
+   "every_days": 7
+  },
+  {
+   "type": "watch_links",
+   "name": "Open-source programs (deepanshu1422 list)",
+   "repo": "deepanshu1422/List-Of-Open-Source-Internships-Programs",
+   "branch": "master",
+   "path": "README.md",
+   "sections": ["major open source programs", "university-specific programs", "company-specific programs", "open source foundations"],
+   "max_pages": 30,
+   "_help": "Not job listings: adds each program's page (GSoC, MLH Fellowship, Outreachy, LFX, KWoC...) to the weekly page check, so you hear when one opens."
+  }
+ ],
+ "extra_watch_pages": [
+  {
+   "id": "nats",
+   "name": "NATS apprenticeship portal (Ministry of Education)",
+   "url": "https://nats.education.gov.in/"
+  }
+ ],
+ "_sources_help": "Source types: greenhouse, lever, ashby, smartrecruiters, recruitee, workday (company job boards; a workday board is {\"board\": tenant, \"wd\": \"wd5\", \"site\": \"...\"}); amazon; github_json (a JSON list in a GitHub repo, with a field map or preset 'simplify'); github_markdown (job tables in a README); json_url (any public JSON job feed); remotive; adzuna; watch_links (pages to watch, from a markdown list). {Y} in a repo name means this year and next year.",
+ "_credits": "Several company board names were checked against the career-ops employer registry (github.com/career-ops-hq/career-ops, CC BY 4.0)."
+}
