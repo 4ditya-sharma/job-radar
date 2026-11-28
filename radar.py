@@ -203,7 +203,7 @@ SENIOR_FELLOW_RE = rx(r"technical fellow|distinguished|senior fellow|principal f
 SENIOR_RE = rx(r"\b(senior|sr\.?|lead|principal|staff|manager|director|head|vp|vice president|architect|chief|cto|expert|"
                r"supervisor|mts\s*(2|3|ii|iii)|sme)\b|\b(sde|engineer|scientist|analyst|developer|consultant)[\s-]*(ii|iii|iv|2|3|4|5)\b|\bl[4-9]\b|\blevel\s*[3-9]\b")
 JUNIOR_RE = rx(r"\bjunior\b|\bjr\.?\b|\bassociate (software|data|ml|machine|ai|engineer|developer|analyst)|\bentry[- ]level\b|"
-               r"\bgraduate\b|\bfreshers?\b|\bsde[\s-]*(i|1)\b|\b(engineer|developer|scientist|analyst)[\s-]*(i|1)\b(?!\s*(i|1))|\bl[1-3]\b|\bnew grads?\b")
+               r"\bgraduate\b|\bfreshers?\b|\bassociate sde\b|\bsde[\s-]*(i|1)\b|\b(engineer|developer|scientist|analyst)[\s-]*(i|1)\b(?!\s*(i|1))|\bl[1-3]\b|\bnew grads?\b")
 PHD_TITLE_RE = rx(r"\bph\.?\s?d\b|doctoral|post-?doc")
 
 ML_RE = rx(r"machine learning|\bml\b|\bai\b|\ba\.i\.|artificial intelligence|deep learning|\bnlp\b|natural language|computer vision|"
@@ -268,13 +268,13 @@ DEFAULT_PROFILE = {
                       "research scien*", "research engineer", "research intern", "ai research", "reinforcement learning", "neural",
                       "agentic", "ai agent*", "speech", "recommend*", "foundation model*", "model training"]},
         {"key": "data", "label": "Data", "weight": 2,
-         "keywords": ["data analy*", "data engineer*", "analytics", "data intern", "data", "analyst", "business intelligence",
-                      "quantitative", "quant", "statistic*"]},
+         "keywords": ["data analy*", "data engineer*", "analytics", "data intern", "data science", "business intelligence",
+                      "quantitative", "quant", "statistic*", "analytics intern", "data platform"]},
         {"key": "swe", "label": "Software (your DSA track)", "weight": 2,
          "keywords": ["software", "sde", "swe", "developer", "backend", "back-end", "back end", "full stack", "full-stack", "fullstack",
-                      "python", "c++", "golang", "java", "engineering intern", "intern, engineering", "engineer intern", "engineer",
-                      "engineering", "platform", "infrastructure", "distributed", "systems", "algorithm*", "programmer", "coding",
-                      "technology intern", "tech intern", "member of technical staff", "mts"]},
+                      "python", "c++", "golang", "java", "software engineer*", "platform engineer*", "backend engineer*", "infrastructure",
+                      "distributed", "algorithm*", "programmer", "coding", "technology intern", "tech intern", "member of technical staff",
+                      "mts", "full stack engineer*", "systems engineer*"]},
         {"key": "other", "label": "Other software", "weight": 1,
          "keywords": ["frontend", "front-end", "front end", "ui developer", "ui engineer", "web developer", "web", "mobile",
                       "android", "ios", "flutter", "react", "devops", "sre", "site reliability", "cloud", "security", "cyber",
@@ -285,7 +285,9 @@ DEFAULT_PROFILE = {
               "help desk", "helpdesk", "desktop support", "support engineer", "sap", "salesforce", "servicenow",
               "network engineer", "network admin*", "system admin*", "sysadmin", "business analyst", "product manag*",
               "program manag*", "project manag*", "scrum", "technical writer", "documentation", "solutions consultant",
-              "presales", "pre-sales", "sales engineer", "implementation", "customer"],
+              "presales", "pre-sales", "sales engineer", "implementation", "customer", "admin*", "sourcing", "specialist",
+              "lab assistant", "production", "seal*", "drainage", "hydrology", "mechanical", "mechancial", "electrical",
+              "civil", "structural", "manufacturing", "quality engineer", "process engineer", "field engineer", "service engineer"],
     "skills": [["Python", "python"], ["C++", "c++", "cpp"], ["SQL", "sql"], ["NumPy", "numpy"], ["pandas", "pandas"],
                ["scikit-learn", "scikit-learn", "sklearn", "scikit learn"], ["PyTorch", "pytorch", "torch"],
                ["TensorFlow", "tensorflow", "keras"], ["Hugging Face", "hugging face", "huggingface", "transformers"],
@@ -324,7 +326,9 @@ def relevance(title, dept, desc, profile):
         scored = []
         for r in roles:
             n = len({m.group(0) for m in kw_regex(r["keywords"]).finditer(body)})
-            if n >= 2:
+            if n >= 3:
+                scored.append((r.get("weight", 1), r))
+            elif n >= 2:
                 scored.append((r.get("weight", 1) - 1, r))
         if not scored:
             return None, None, 0, [], "none"
