@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Radar · internships and fresher roles in India + remote</title>
+<meta name="description" content="Internships, apprenticeships and entry-level tech roles in India or remote, checked every morning across 20,000+ company job boards and labelled for freshers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%235b3fa8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23fff' stroke-opacity='.5' stroke-width='2'/%3E%3Cpath d='M16 16 L16 3 A13 13 0 0 1 28 12 Z' fill='%23fff' fill-opacity='.8'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--mute:#6b6a65;--line:#e3e1d8;--acc:#5b3fa8;--acc2:#ece6fb;--ok:#2e7d4f;--okbg:#e5f3ea;--warn:#a35f00;--warnbg:#fbf0dd;--grey:#77766f;--greybg:#eeede8}
+@media(prefers-color-scheme:dark){:root{--bg:#141412;--card:#1f1f1c;--ink:#ecebe6;--mute:#a09f98;--line:#34332f;--acc:#b9a4f5;--acc2:#2a2440;--ok:#7fcf9c;--okbg:#1d3326;--warn:#e9b46a;--warnbg:#3a2c16;--grey:#b3b2aa;--greybg:#2c2b28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{padding:34px 0 18px;display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.radar{width:76px;height:76px;flex:none;border-radius:50%;background:radial-gradient(circle,var(--acc2) 0 30%,transparent 31% 33%,var(--acc2) 34% 62%,transparent 63% 65%,var(--acc2) 66%);position:relative;overflow:hidden;border:2px solid var(--acc)}
+.radar::after{content:"";position:absolute;inset:0;background:conic-gradient(from 0deg,transparent 0 70%,color-mix(in srgb,var(--acc) 55%,transparent) 100%);animation:sweep 4s linear infinite;border-radius:50%}
+.radar i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--acc);z-index:1}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.radar::after{animation:none}}
+h1{margin:0;font-size:32px;letter-spacing:-.5px}
+.sub{margin:4px 0 0;color:var(--mute);max-width:640px}
+.hdr-txt{flex:1;min-width:260px}
+.star{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;white-space:nowrap}
+.star:hover{border-color:var(--acc)}.star b{color:var(--acc)}.star .n{color:var(--mute);font-weight:500;border-left:1px solid var(--line);padding-left:8px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:120px}
+.stat b{display:block;font-size:22px;line-height:1.1}.stat span{color:var(--mute);font-size:13px}
+.filters{position:sticky;top:0;z-index:3;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.frow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0}
+.frow .lab{color:var(--mute);font-size:13px;margin:0 2px 0 8px}.frow .lab:first-child{margin-left:0}
+button.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 10px;cursor:pointer}
+button.chip:hover{border-color:var(--acc)}
+button.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+button.chip .c{opacity:.7;font-size:12px;margin-left:3px}
+input[type=search],select{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px}
+input[type=search]{flex:1;min-width:200px}
+.count{color:var(--mute);font-size:13px;margin:12px 0 4px}
+h2.grp{font-size:15px;margin:22px 0 8px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:4px 14px}
+.job:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.job .t{font-weight:650;font-size:16px;color:var(--ink);text-decoration:none}.job .t:hover{text-decoration:underline}
+.job .co{font-weight:600}.job .meta{color:var(--mute);font-size:14px}
+.job .why{grid-column:1;font-size:13px;color:var(--mute)}
+.job .right{grid-column:2;grid-row:1/3;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.job .go{font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;color:var(--ink);white-space:nowrap}.job .go:hover{border-color:var(--acc);color:var(--acc)}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;border:1px solid transparent;white-space:nowrap;vertical-align:1px}
+.l-good{background:var(--okbg);color:var(--ok)}.l-stretch{background:var(--warnbg);color:var(--warn)}.l-exp{background:var(--greybg);color:var(--grey)}
+.k{background:var(--acc2);color:var(--acc)}.new{background:var(--acc);color:var(--bg);font-weight:600}.old{border-color:var(--line);color:var(--mute)}
+.more{display:block;margin:14px auto;font:inherit;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.empty,.err{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--mute)}
+footer{margin:40px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:18px}
+footer h3{color:var(--ink);font-size:15px;margin:14px 0 4px}
+footer ul{margin:4px 0;padding-left:18px}
+@media(max-width:640px){header{padding-top:22px;gap:14px}h1{font-size:26px}.radar{width:52px;height:52px}.sub{font-size:14px}.job{grid-template-columns:1fr}.job .right{grid-column:1;grid-row:auto;flex-direction:row;align-items:center;text-align:left;justify-content:space-between}.job .why{grid-column:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{min-width:0;padding:8px 10px}.stat b{font-size:18px}.stat span{font-size:12px}.stat:nth-child(2),.stat:nth-child(4){display:none}
+.filters{position:static;backdrop-filter:none}input[type=search]{min-width:100%}select{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="radar" aria-hidden="true"><i style="left:58%;top:28%"></i><i style="left:30%;top:60%"></i><i style="left:66%;top:66%"></i></div>
+  <div class="hdr-txt">
+    <h1>Job Radar</h1>
+    <p class="sub">Internships, apprenticeships and entry-level tech roles in <b>India or remote</b>, found every morning across 20,000+ company job boards and the popular GitHub internship lists. Each one is labelled for students with no work experience yet.</p>
+  </div>
+  <a class="star" id="star" href="#" target="_blank" rel="noopener"><b>★</b> Star on GitHub <span class="n" id="stars" hidden></span></a>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="filters" id="filters"></div>
+<div id="list"><div class="empty">Loading today's list…</div></div>
+
+<footer>
+  <h3>How it works</h3>
+  <p>A small program runs free on GitHub Actions every morning (about 7:45 am India time). It reads public job-board APIs of companies (Greenhouse, Lever, Ashby, SmartRecruiters, Recruitee, Workday and Amazon), the community internship lists on GitHub and remote-job boards, then keeps only ML/AI, data and software roles that are internships, trainee programs or entry level, in India or open to remote work from India. Senior roles, non-tech roles, unpaid internships and anything charging a fee are dropped.</p>
+  <h3>The labels</h3>
+  <ul>
+    <li><span class="tag l-good">Good chance</span> no work experience asked, and nothing rules out current students</li>
+    <li><span class="tag l-stretch">Stretch</span> about a year asked, a specific batch, or Master's preferred</li>
+    <li><span class="tag l-exp">Needs experience</span> 2+ years asked</li>
+  </ul>
+  <p>Labels come from simple rules on the posting's text, tuned for a B.Tech student graduating in 2028. Always read the posting before applying. Not affiliated with any company listed.</p>
+  <h3>Thanks</h3>
+  <p>Company board lists from <a href="https://github.com/zshah101/Automated-List-Of-Summer-2027-and-Fall-2026-Tech-Internships">zshah101</a> (MIT) and the <a href="https://github.com/career-ops-hq/career-ops">career-ops</a> employer registry (CC BY 4.0). Internship lists by <a href="https://github.com/SimplifyJobs/Summer2027-Internships">SimplifyJobs</a>, <a href="https://github.com/vanshb03/Summer2027-Internships">vanshb03</a> and <a href="https://github.com/speedyapply/2027-SWE-College-Jobs">speedyapply</a>: each listing links to the original posting.</p>
+  <p id="foot-repo"></p>
+</footer>
+</div>
+
+<script>
+(() => {
+  // Repo: from <user>.github.io/<repo>/, else the original
+  const m = location.hostname.match(/^([^.]+)\.github\.io$/i), seg = location.pathname.split("/").filter(Boolean)[0];
+  const REPO = m && seg ? `${m[1]}/${seg}` : "4ditya-sharma/job-radar";
+  const GH = "https://github.com/" + REPO;
+  document.getElementById("star").href = GH;
+  document.getElementById("foot-repo").innerHTML = `Code and settings: <a href="${GH}">${REPO}</a>. Want it tuned to your own roles and skills? Fork the repo, edit <code>profile</code> in <code>radar_config.json</code>, and run the workflow.`;
+
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const LABEL = { good: ["Good chance", "l-good"], stretch: ["Stretch", "l-stretch"], exp: ["Needs experience", "l-exp"] };
+  const KIND = { internship: "Internship", apprenticeship: "Apprenticeship", fellowship: "Fellowship", research: "Research", trainee: "Trainee program", job: "Entry-level job" };
+  const FIELD = { ml: "ML / AI", data: "Data", swe: "Software" };
+  const DAY = 864e5;
+  const KEY = "jobradar_public_filters_v1";
+  const DEF = { good: true, stretch: true, exp: false, where: "all", type: "all", field: "all", age: "all", sort: "new", q: "" };
+  let F = Object.assign({}, DEF);
+  try { Object.assign(F, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+  const saveF = () => { try { localStorage.setItem(KEY, JSON.stringify(F)); } catch (e) {} };
+  let D = null, limit = 60;
+
+  const t = s => { const x = Date.parse(s); return isNaN(x) ? null : x; };
+  const ago = ms => { const d = Math.floor((Date.now() - ms) / DAY); if (d < 1) { const h = Math.max(1, Math.round((Date.now() - ms) / 36e5)); return h + (h === 1 ? " hour ago" : " hours ago"); } if (d === 1) return "yesterday"; if (d < 45) return d + " days ago"; return new Date(ms).toLocaleDateString("en-IN", { month: "short", year: "numeric" }); };
+  const placeOf = j => {
+    if (j.where === "remote-india") return "Remote (India)";
+    if (j.where === "remote-global") return "Remote (worldwide)";
+    const parts = String(j.loc || "").split(/[;,·|/]+/).map(x => x.trim()).filter(Boolean), seen = new Set(), out = [];
+    for (const p of parts) { const k = p.toLowerCase(); if (!seen.has(k) && !/^(india|in)$/i.test(p)) { seen.add(k); out.push(p); } }
+    return (out.slice(0, 3).join(", ") || "India") + (out.length > 3 ? " +" + (out.length - 3) : "");
+  };
+  const whyOf = j => (j.why || []).filter(w => !/^(Internship|Job|Apprenticeship|Fellowship|Research position|Trainee|Fits your goal)/.test(w))
+    .map(w => w.replace(/^Mentions your skills:/, "Mentions:").replace(/^Entry-level job; /, ""));
+  const typeOf = j => j.kind === "internship" || j.kind === "apprenticeship" ? "intern" : j.kind === "job" ? "job" : "program";
+  const postedMs = j => t(j.posted) || t(j.firstSeen);
+  const isNew = j => D && t(j.firstSeen) && t(D.generated) - t(j.firstSeen) < 26 * 36e5 && !D.baseline;
+
+  function match(j, skip) {
+    if (skip !== "label" && !F[j.label]) return false;
+    if (skip !== "where" && F.where !== "all" && (F.where === "remote" ? !/^remote/.test(j.where) : j.where !== "india")) return false;
+    if (skip !== "type" && F.type !== "all" && typeOf(j) !== F.type) return false;
+    if (skip !== "field" && F.field !== "all" && j.field !== F.field) return false;
+    if (skip !== "age" && F.age !== "all") { const p = postedMs(j); if (!p || Date.now() - p > +F.age * DAY) return false; }
+    if (F.q) { const hay = (j.title + " " + j.company + " " + j.loc + " " + (j.skills || []).join(" ")).toLowerCase(); if (!F.q.toLowerCase().split(/\s+/).every(w => hay.includes(w))) return false; }
+    return true;
+  }
+  const cnt = (skip, fn) => D.jobs.filter(j => match(j, skip) && fn(j)).length;
+
+  function renderFilters() {
+    const chip = (k, v, label, c) => `<button class="chip" data-k="${k}" data-v="${v}" aria-pressed="${F[k] === v}">${label}${c != null ? `<span class="c">${c}</span>` : ""}</button>`;
+    const tog = (k, label, c) => `<button class="chip" data-t="${k}" aria-pressed="${!!F[k]}">${label}<span class="c">${c}</span></button>`;
+    const L = l => cnt("label", j => j.label === l);
+    document.getElementById("filters").innerHTML = `
+      <div class="frow"><span class="lab">Show</span>${tog("good", "Good chance", L("good"))}${tog("stretch", "Stretch", L("stretch"))}${tog("exp", "Needs experience", L("exp"))}
+        <span class="lab">Where</span>${chip("where", "all", "All")}${chip("where", "india", "India", cnt("where", j => j.where === "india"))}${chip("where", "remote", "Remote", cnt("where", j => /^remote/.test(j.where)))}</div>
+      <div class="frow"><span class="lab">Type</span>${chip("type", "all", "All")}${chip("type", "intern", "Internships", cnt("type", j => typeOf(j) === "intern"))}${chip("type", "program", "Trainee & research", cnt("type", j => typeOf(j) === "program"))}${chip("type", "job", "Jobs", cnt("type", j => typeOf(j) === "job"))}
+        <span class="lab">Field</span>${chip("field", "all", "All")}${chip("field", "ml", "ML / AI", cnt("field", j => j.field === "ml"))}${chip("field", "data", "Data", cnt("field", j => j.field === "data"))}${chip("field", "swe", "Software", cnt("field", j => j.field === "swe"))}</div>
+      <div class="frow"><input type="search" id="q" placeholder="Search role, company, city or skill (e.g. pytorch bengaluru)" value="${esc(F.q)}" aria-label="Search">
+        <select id="age" aria-label="Posted within"><option value="all">Posted any time</option><option value="7">Posted in the last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 3 months</option></select>
+        <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="fresh">Freshers first</option></select></div>`;
+    document.getElementById("age").value = F.age; document.getElementById("sort").value = F.sort;
+  }
+
+  function card(j) {
+    const [lab, lc] = LABEL[j.label] || ["", ""], p = postedMs(j), old = p && Date.now() - p > 180 * DAY;
+    const why = whyOf(j);
+    return `<article class="job">
+      <div><a class="t" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+        <div class="meta"><span class="co">${esc(j.company || "Company not listed")}</span> · ${esc(placeOf(j))}${p ? ` · ${old ? "posted " : ""}${ago(p)}` : ""}</div></div>
+      <div class="right"><span>${isNew(j) ? `<span class="tag new">New</span> ` : ""}<span class="tag ${lc}">${lab}</span></span><a class="go" href="${esc(j.url)}" target="_blank" rel="noopener">Apply ↗</a></div>
+      <div class="why"><span class="tag k">${esc(KIND[j.kind] || "Role")}</span> <span class="tag k">${esc(FIELD[j.field] || "Tech")}</span>${old ? ` <span class="tag old" title="Some companies leave postings up long after they stop hiring">old posting</span>` : ""}${why.length ? " · " + why.map(esc).join(" · ") : ""}</div>
+    </article>`;
+  }
+
+  function renderList() {
+    const el = document.getElementById("list");
+    let L = D.jobs.filter(j => match(j));
+    const rank = { good: 0, stretch: 1, exp: 2 };
+    if (F.sort === "fresh") L.sort((a, b) => (rank[a.label] - rank[b.label]) || ((b.fit === "strong") - (a.fit === "strong")) || ((postedMs(b) || 0) - (postedMs(a) || 0)));
+    else L.sort((a, b) => (isNew(b) - isNew(a)) || ((postedMs(b) || 0) - (postedMs(a) || 0)));
+    const total = L.length;
+    if (!total) { el.innerHTML = `<div class="empty">Nothing matches these filters. Try turning on Stretch, or set Where and Type to All.</div>`; return; }
+    const shown = L.slice(0, limit);
+    let html = `<div class="count">Showing ${shown.length} of ${total} listings</div>`;
+    if (F.sort === "new") {
+      const now = Date.now(), groups = [["New today", j => isNew(j)], ["Posted this week", j => now - (postedMs(j) || 0) <= 7 * DAY], ["This month", j => now - (postedMs(j) || 0) <= 31 * DAY], ["Earlier", () => true]];
+      const used = new Set();
+      for (const [name, fn] of groups) {
+        const g = shown.filter(j => !used.has(j.id) && fn(j)); g.forEach(j => used.add(j.id));
+        if (g.length) html += `<h2 class="grp">${name} · ${g.length}</h2>` + g.map(card).join("");
+      }
+    } else html += shown.map(card).join("");
+    if (total > limit) html += `<button class="more" id="more">Show ${Math.min(60, total - limit)} more</button>`;
+    el.innerHTML = html;
+  }
+
+  function renderStats() {
+    const J = D.jobs, gen = t(D.generated);
+    const newN = J.filter(isNew).length, good = J.filter(j => j.label === "good").length;
+    const intern = J.filter(j => j.label !== "exp" && typeOf(j) !== "job").length;
+    document.getElementById("stats").innerHTML =
+      `<div class="stat"><b>${J.length}</b><span>listings right now</span></div>` +
+      `<div class="stat"><b>${D.baseline ? "–" : newN}</b><span>new since yesterday</span></div>` +
+      `<div class="stat"><b>${good}</b><span>good chance for freshers</span></div>` +
+      `<div class="stat"><b>${intern}</b><span>internships & programs</span></div>` +
+      `<div class="stat"><b>${gen ? ago(gen) : "?"}</b><span>last updated</span></div>`;
+  }
+  const render = () => { renderFilters(); renderList(); };
+
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || !D) return;
+    if (b.id === "more") { limit += 60; renderList(); return; }
+    if (b.dataset.t) { F[b.dataset.t] = !F[b.dataset.t]; }
+    else if (b.dataset.k) { F[b.dataset.k] = b.dataset.v; }
+    else return;
+    limit = 60; saveF(); render();
+  });
+  document.addEventListener("change", e => {
+    if (!D) return;
+    if (e.target.id === "age" || e.target.id === "sort") { F[e.target.id] = e.target.value; limit = 60; saveF(); render(); }
+  });
+  let qt = null;
+  document.addEventListener("input", e => {
+    if (e.target.id !== "q" || !D) return;
+    clearTimeout(qt); const v = e.target.value;
+    qt = setTimeout(() => { F.q = v; limit = 60; saveF(); renderList(); }, 200);
+  });
+
+  async function load() {
+    // the repo's raw file is always the latest; the Pages copy is the backup
+    const urls = [`https://raw.githubusercontent.com/${REPO}/main/data/jobs.json?t=` + Math.floor(Date.now() / 3e5), "data/jobs.json?t=" + Date.now()];
+    for (const u of urls) {
+      try { const r = await fetch(u, { cache: "no-store" }); if (!r.ok) continue; const d = await r.json(); if (d && Array.isArray(d.jobs)) return d; } catch (e) {}
+    }
+    return null;
+  }
+  load().then(d => {
+    if (!d) { document.getElementById("list").innerHTML = `<div class="err">Couldn't load today's list. Check your connection and refresh in a minute.</div>`; return; }
+    D = d; renderStats(); render();
+  });
+  fetch("https://api.github.com/repos/" + REPO).then(r => r.ok ? r.json() : null).then(x => {
+    if (x && typeof x.stargazers_count === "number") { const n = document.getElementById("stars"); n.textContent = x.stargazers_count; n.hidden = false; }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

@@ -733,20 +733,36 @@ def src_adzuna(entry, ctx):
         raise SetupNeeded("not set up (optional): add ADZUNA_APP_ID and ADZUNA_APP_KEY as repository secrets")
     country = entry.get("country", "in")
     queries = entry.get("queries", [])
-    per_run = max(0, int(entry.get("calls_per_run", 2)))
+    per_run = max(0, int(entry.get("calls_per_run", 1)))
     state = ctx["state"].setdefault("adzuna", {"next": 0})
+    if "used" not in state:  # older state had no counter: the first run (27 Nov 2026) used 2 calls
+        state["used"] = 2 if state.get("last") else 0
+    total = int(entry.get("total_calls", 0) or 0)  # 0 = no limit
+    left = total - state["used"] if total else None
     last = parse_time(state.get("last"))
-    every = float(entry.get("every_days", 7))
+    every = float(entry.get("every_days", 15))
+    budget = f"{left} of {total} free calls left" if total else f"{state['used']} calls used"
+    start_on = parse_time(entry.get("start_date"))
+    if start_on and now_utc() < start_on:
+        raise NotDueYet(f"paused until {start_on.date().isoformat()} (start_date) to save calls; {budget}")
+    if total and left <= 0:
+        raise NotDueYet(f"all {total} free calls used ({state['used']}), so Adzuna is paused. Set enabled to false, or raise total_calls if your plan grew")
     if last and (now_utc() - last).total_seconds() < every * 86400 - 3600:
-        raise NotDueYet(f"next search {(last + dt.timedelta(days=every)).date().isoformat()} (runs every {int(every)} days to save calls)")
+        raise NotDueYet(f"next search {(last + dt.timedelta(days=every)).date().isoformat()} (every {int(every)} days to save calls; {budget})")
     state["last"] = iso(now_utc())
     start = state.get("next", 0) % max(1, len(queries)) if queries else 0
-    picked = [queries[(start + i) % len(queries)] for i in range(min(per_run, len(queries)))]
+    n = min(per_run, len(queries)) if left is None else min(per_run, len(queries), left)
+    picked = [queries[(start + i) % len(queries)] for i in range(n)]
     state["next"] = (start + len(picked)) % max(1, len(queries))
     out, seen = [], set()
     for q in picked:
-        params = {"app_id": app_id, "app_key": app_key, "what": q, "results_per_page": entry.get("results_per_page", 50),
+        params = {"app_id": app_id, "app_key": app_key, "results_per_page": entry.get("results_per_page", 50),
                   "max_days_old": entry.get("max_days_old", 30), "sort_by": "date", "content-type": "application/json"}
+        if isinstance(q, dict):  # {"what": all of these words, "what_or": any of these words}
+            params.update({k: v for k, v in q.items() if k in ("what", "what_or", "what_exclude", "where") and v})
+        else:
+            params["what"] = q
+        state["used"] = state.get("used", 0) + 1  # count before calling: a failed call may still use the quota
         url = f"https://api.adzuna.com/v1/api/jobs/{country}/search/1?" + urllib.parse.urlencode(params)
         try:
             data = get_json(url, tries=1)
@@ -766,7 +782,9 @@ def src_adzuna(entry, ctx):
                 "url": r.get("redirect_url"), "posted": r.get("created"),
             })
         time.sleep(1.2)
-    ctx["note"] = f"searched: {', '.join(picked)}" if picked else "no searches this run"
+    label = lambda q: " + ".join(f"{v}" for k, v in q.items() if k in ("what", "what_or")) if isinstance(q, dict) else q
+    left_now = f"; {total - state['used']} of {total} free calls left" if total else ""
+    ctx["note"] = (f"searched: {', '.join(map(label, picked))}" if picked else "no searches this run") + left_now
     return out
 
 

@@ -175,12 +175,19 @@
   {
    "type": "adzuna",
    "country": "in",
-   "calls_per_run": 2,
-   "max_days_old": 30,
+   "calls_per_run": 1,
+   "every_days": 15,
+   "total_calls": 25,
+   "start_date": "2027-01-15",
+   "max_days_old": 20,
    "results_per_page": 50,
-   "_help": "India-wide job search. Needs ADZUNA_APP_ID and ADZUNA_APP_KEY repository secrets. Each search uses 1 call; calls_per_run searches run once every 'every_days' days (in between, last results are reused), taking turns through the list. Adzuna's 'Pending Activation' plan gives 25 test calls in total, so 2 a week lasts about 3 months; raise it only if your account shows a bigger plan.",
-   "queries": ["machine learning intern", "data science intern", "AI intern", "deep learning intern", "python developer intern", "software engineer intern", "research intern computer science", "machine learning fresher", "data analyst intern", "NLP intern", "computer vision intern", "graduate apprentice software"],
-   "every_days": 7
+   "_help": "India-wide job search. Needs ADZUNA_APP_ID and ADZUNA_APP_KEY repository secrets. Your free test plan has 25 calls in total (2 used on 27 Nov 2026). Nothing is searched before start_date; after that the radar makes 1 call every 15 days (the 23 left last about a year) and stops for good at total_calls, never going over. Between calls the last results are reused. Each call searches one line of 'queries', taking turns: 'what' = all these words, 'what_or' = any of these words. Only raise total_calls if Adzuna gives you a bigger plan.",
+   "queries": [
+    {"what": "intern", "what_or": "machine learning data science AI python deep NLP vision analyst"},
+    {"what": "intern", "what_or": "software developer engineer python backend web"},
+    {"what": "fresher", "what_or": "machine learning data science AI python analyst"},
+    {"what": "trainee", "what_or": "machine learning data software python AI developer"}
+   ]
   },
   {
    "type": "watch_links",
