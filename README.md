@@ -17,7 +17,7 @@ Most internship trackers on GitHub list US roles. Job Radar keeps only roles in 
 - **It also reads** the popular GitHub internship lists (SimplifyJobs, vanshb03, speedyapply, zshah101) and remote-job boards.
 - **It keeps** ML/AI, data and software roles that are internships, apprenticeships, trainee programs, research roles or entry level, in India or open to remote work from India.
 - **It drops** senior roles, non-tech and non-CS engineering roles, Master's/PhD/MBA-only roles, unpaid internships and anything that charges a fee.
-- **It saves** the list as [`data/jobs.json`](data/jobs.json), which the [job board page](https://4ditya-sharma.github.io/job-radar/) shows with filters and search.
+- **It saves** the list as [`data/jobs.json`](https://github.com/4ditya-sharma/job-radar/blob/radar-data/data/jobs.json) on the separate `radar-data` branch (replaced every run, so `main` holds only code), which the [job board page](https://4ditya-sharma.github.io/job-radar/) shows with filters and search.
 
 Each listing gets a label:
 
@@ -50,9 +50,8 @@ More detail is in [`SETUP.txt`](SETUP.txt).
 | `radar.py` | The radar (Python standard library only) |
 | `radar_config.json` | Settings: sources, your profile, filters |
 | `.github/workflows/radar.yml` | The daily schedule (`radar-workflow.yml` is a copy) |
-| `data/jobs.json` | Today's listings, updated every morning |
 | `index.html` | The job board page |
-| `state/` | What the radar remembers between runs |
+| `radar-data` branch | The output: `data/jobs.json` (today's listings) and `state/` (what the radar remembers), replaced every run |
 
 ## Thanks
 

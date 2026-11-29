@@ -7,8 +7,8 @@ A free robot on GitHub that runs every morning (India time). It collects
 internships, apprenticeships, fellowships, research roles and entry-level jobs in
 India or remote, labels each one Good chance / Stretch / Needs experience for a
 2028-batch student, checks the official pages of your programs for changes, and
-saves the result to data/jobs.json in your repo. The Levelling System app reads
-that file (Applications -> Job radar). It does not need Claude and costs nothing.
+saves the result to data/jobs.json on the radar-data branch of your repo. The Levelling System app reads
+that file (Applications -> Explore all). It does not need Claude and costs nothing.
 
 Nothing in this folder runs on your laptop. It all goes into your GitHub repo.
 
@@ -56,7 +56,8 @@ also searches Adzuna India.
 Never paste these keys anywhere else, including chats or radar_config.json
 (the repo is public; Secrets are not).
 Adzuna's free "Pending Activation" plan has only 25 test calls in total, so
-the radar uses 2 a week (taking turns through its searches): about 3 months.
+the radar waits until 15 Jan 2027 (start_date), then makes 1 call every 15
+days and stops for good at 25: the 23 left last about a year.
 Don't add a card unless you decide to pay for a plan.
 
 
@@ -69,14 +70,14 @@ Step 4. Run it once
    it checks thousands of company job boards.
    (A red cross? Click it to see which step failed. Most often it's a typo in
    radar_config.json after editing it.)
-4. The repo now has a data folder with jobs.json. GitHub also opens an issue
+4. The repo now has a radar-data branch with data/jobs.json. GitHub also opens an issue
    called "Job radar ...: first run". GitHub usually emails new issues to you
    (check Settings -> Notifications if it doesn't).
 
 
 Step 5. Connect the app
 -----------------------
-In the Levelling System app: Applications -> Job radar -> type
+In the Levelling System app: Applications -> Explore all -> type
 YOUR-NAME/job-radar -> Save. The listings appear straight away.
 
 
@@ -87,7 +88,7 @@ Nothing to do. The robot runs every day at about 7:45 am India time
 new results by itself when you open it, and Today shows "N new listings".
 
 Want a check right now (say a company posts in February)?
-App: Applications -> Job radar -> "Run it now on GitHub" -> Run workflow,
+App: Applications -> Explore all -> "Run it now on GitHub" -> Run workflow,
 wait until it finishes, then press "Check for new jobs".
 
 
@@ -141,5 +142,6 @@ radar-workflow.yml          the daily schedule and the Run workflow button
                             (on GitHub it lives at .github/workflows/radar.yml)
 SETUP.txt / README.md       these instructions
 After the first run your repo also has:
-data/jobs.json              what the app reads
-state/                      what it has already seen (to spot new listings)
+radar-data branch           the output, replaced every run:
+  data/jobs.json            what the app reads
+  state/                    what it has already seen (to spot new listings)

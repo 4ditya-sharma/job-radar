@@ -99,6 +99,7 @@ footer ul{margin:4px 0;padding-left:18px}
   document.getElementById("star").href = GH;
   document.getElementById("foot-repo").innerHTML = `Code and settings: <a href="${GH}">${REPO}</a>. Want it tuned to your own roles and skills? Fork the repo, edit <code>profile</code> in <code>radar_config.json</code>, and run the workflow.`;
 
+  const safeUrl = u => /^https?:\/\/[^\s<>"']+$/i.test(String(u || "")) ? u : null;  // never javascript: or data: links
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const LABEL = { good: ["Good chance", "l-good"], stretch: ["Stretch", "l-stretch"], exp: ["Needs experience", "l-exp"] };
   const KIND = { internship: "Internship", apprenticeship: "Apprenticeship", fellowship: "Fellowship", research: "Research", trainee: "Trainee program", job: "Entry-level job" };
@@ -153,12 +154,13 @@ footer ul{margin:4px 0;padding-left:18px}
   }
 
   function card(j) {
+    const url = safeUrl(j.url); if (!url) return "";
     const [lab, lc] = LABEL[j.label] || ["", ""], p = postedMs(j), old = p && Date.now() - p > 180 * DAY;
     const why = whyOf(j);
     return `<article class="job">
-      <div><a class="t" href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
+      <div><a class="t" href="${esc(url)}" target="_blank" rel="noopener">${esc(j.title)}</a>
         <div class="meta"><span class="co">${esc(j.company || "Company not listed")}</span> · ${esc(placeOf(j))}${p ? ` · ${old ? "posted " : ""}${ago(p)}` : ""}</div></div>
-      <div class="right"><span>${isNew(j) ? `<span class="tag new">New</span> ` : ""}<span class="tag ${lc}">${lab}</span></span><a class="go" href="${esc(j.url)}" target="_blank" rel="noopener">Apply ↗</a></div>
+      <div class="right"><span>${isNew(j) ? `<span class="tag new">New</span> ` : ""}<span class="tag ${lc}">${lab}</span></span><a class="go" href="${esc(url)}" target="_blank" rel="noopener">Apply ↗</a></div>
       <div class="why"><span class="tag k">${esc(KIND[j.kind] || "Role")}</span> <span class="tag k">${esc(FIELD[j.field] || "Tech")}</span>${old ? ` <span class="tag old" title="Some companies leave postings up long after they stop hiring">old posting</span>` : ""}${why.length ? " · " + why.map(esc).join(" · ") : ""}</div>
     </article>`;
   }
@@ -218,8 +220,9 @@ footer ul{margin:4px 0;padding-left:18px}
   });
 
   async function load() {
-    // the repo's raw file is always the latest; the Pages copy is the backup
-    const urls = [`https://raw.githubusercontent.com/${REPO}/main/data/jobs.json?t=` + Math.floor(Date.now() / 3e5), "data/jobs.json?t=" + Date.now()];
+    // results live on the radar-data branch (older setups: main); the Pages copy is the last backup
+    const bust = "?t=" + Math.floor(Date.now() / 3e5);
+    const urls = [`https://raw.githubusercontent.com/${REPO}/radar-data/data/jobs.json` + bust, `https://raw.githubusercontent.com/${REPO}/main/data/jobs.json` + bust, "data/jobs.json" + bust];
     for (const u of urls) {
       try { const r = await fetch(u, { cache: "no-store" }); if (!r.ok) continue; const d = await r.json(); if (d && Array.isArray(d.jobs)) return d; } catch (e) {}
     }
@@ -227,6 +230,7 @@ footer ul{margin:4px 0;padding-left:18px}
   }
   load().then(d => {
     if (!d) { document.getElementById("list").innerHTML = `<div class="err">Couldn't load today's list. Check your connection and refresh in a minute.</div>`; return; }
+    d.jobs = d.jobs.filter(j => j && j.title && safeUrl(j.url));
     D = d; renderStats(); render();
   });
   fetch("https://api.github.com/repos/" + REPO).then(r => r.ok ? r.json() : null).then(x => {

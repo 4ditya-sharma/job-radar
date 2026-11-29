@@ -8,6 +8,7 @@
  "max_jobs": 700,
  "aggregator_max_age_days": 45,
  "list_max_age_days": 120,
+ "company_max_age_days": 365,
  "parallel": 8,
  "issue_every_days": 7,
  "sweep": {

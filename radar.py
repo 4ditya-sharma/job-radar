@@ -7,7 +7,8 @@ Once a week (or when you press "Run workflow" on GitHub) this script:
   2. keeps the ones in India or remote that a 2028-batch B.Tech student can apply to,
   3. labels each one: good chance / stretch / needs experience, with the reasons,
   4. checks the official pages of the programs in your Applications tab and flags changes,
-  5. writes everything to data/jobs.json, which the app's "Check for new jobs" button reads.
+  5. writes everything to data/jobs.json, which the workflow publishes to the radar-data branch
+     (main holds only code); the app's "Check for new jobs" button and index.html read it from there.
 
 Standard library only: no pip installs needed. Settings live in radar_config.json.
 Run locally with:  python radar.py
@@ -33,9 +34,9 @@ SEEN_PATH = os.path.join(ROOT, "state", "seen.json")
 PAGES_STATE_PATH = os.path.join(ROOT, "state", "pages.json")
 STATE_PATH = os.path.join(ROOT, "state", "radar_state.json")
 CARRY_PATH = os.path.join(ROOT, "state", "carry.json")
-REGISTRY_CACHE_PATH = os.path.join(ROOT, ".cache", "registry_cache.json")  # not committed: refetched on each GitHub run
+REGISTRY_CACHE_PATH = os.path.join(ROOT, ".cache", "registry_cache.json")  # kept between GitHub runs by actions/cache, refreshed weekly
 PAGES_DIR = os.path.join(ROOT, "state", "pages")
-UA = "levelling-system-job-radar/1.0 (weekly personal job check; standard library urllib)"
+UA = "job-radar/1.1 (daily check of public job-board APIs; +https://github.com/%s)" % (os.environ.get("GITHUB_REPOSITORY") or "4ditya-sharma/job-radar")
 
 
 # ---------------------------------------------------------------- time
@@ -431,6 +432,9 @@ def batch_years(text):
     return sorted(years)
 
 
+SAFE_URL_RE = re.compile(r"^https?://[^\s<>\"']+$", re.I)
+
+
 def evaluate(job, cfg, stats):
     """Decide whether to keep a job and label it. Returns the job (with label fields) or None."""
     title = (job.get("title") or "").strip()
@@ -443,8 +447,8 @@ def evaluate(job, cfg, stats):
         stats[reason] = stats.get(reason, 0) + 1
         return None
 
-    if not title or not job.get("url"):
-        return drop("incomplete")
+    if not title or not SAFE_URL_RE.match(str(job.get("url") or "")):
+        return drop("incomplete")  # no title, or a link that isn't a plain web address
     if PHD_TITLE_RE.search(title) or DEGREE_TITLE_RE.search(title):
         return drop("phd_or_masters_only")
     kind = detect_kind(title, job.get("kind_hint", ""))
@@ -1241,6 +1245,18 @@ def check_pages(pages, state, now):
 
 
 # ---------------------------------------------------------------- weekly issue
+def md_text(s):
+    """Text from job sites, made safe for a public GitHub issue: no @mentions, #links or markdown tricks."""
+    s = re.sub(r"\s+", " ", str(s or "")).strip()
+    s = re.sub(r"([\\`*_\[\]<>|~])", r"\\\1", s)
+    return s.replace("@", "@\u200b").replace("#", "#\u200b")
+
+
+def md_url(u):
+    u = str(u or "")
+    return u.replace("(", "%28").replace(")", "%29").replace(" ", "%20") if SAFE_URL_RE.match(u) else "#"
+
+
 def open_issue(out, new_jobs, changed_pages, problems):
     token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
     if not token or not repo:
@@ -1253,23 +1269,24 @@ def open_issue(out, new_jobs, changed_pages, problems):
     day = out["generated"][:10]
     title = (f"Job radar {day}: first run, {len(new_jobs)} listings ({len(good)} good chance)" if out.get("baseline")
              else f"Job radar {day}: {len(new_jobs)} new ({len(good)} good chance)")
-    lines = [f"Open the app's 🎯 Applications → 🛰️ Job radar and press **Check for new jobs** to see these with filters.", ""]
+    owner, _, name = repo.partition("/")
+    lines = [f"See every listing with filters and search: https://{owner.lower()}.github.io/{name}/ (needs GitHub Pages turned on).", ""]
     for lab, head in (("good", "Good chance"), ("stretch", "Stretch"), ("exp", "Needs experience")):
         items = [j for j in new_jobs if j["label"] == lab][:25]
         if items:
             lines.append(f"### {head}")
             for j in items:
-                lines.append(f"- [{j['title']}]({j['url']}) · {j['company']} · {j['loc']}")
+                lines.append(f"- [{md_text(j['title'])}]({md_url(j['url'])}) · {md_text(j['company'])} · {md_text(j['loc'])}")
             lines.append("")
     if changed_pages:
         lines.append("### Official pages that changed")
         for p in changed_pages:
-            lines.append(f"- [{p['name']}]({p['url']})" + (f": {p['lines'][0]}" if p.get("lines") else ""))
+            lines.append(f"- [{md_text(p['name'])}]({md_url(p['url'])})" + (f": {md_text(p['lines'][0])}" if p.get("lines") else ""))
         lines.append("")
     if problems:
         lines.append("### Sources with problems")
         for s in problems:
-            lines.append(f"- {s['name']}: {s.get('error', '')}")
+            lines.append(f"- {md_text(s['name'])}: {md_text(s.get('error', ''))}")
     api = f"https://api.github.com/repos/{repo}/issues"
     try:
         for old in json.loads(urllib.request.urlopen(urllib.request.Request(
@@ -1593,7 +1610,8 @@ def run(cfg=None, watch=None, write=True):
     jobs = []
     for r in raw:
         posted = parse_time(r.get("posted"))
-        max_age = {"aggregator": cfg.get("aggregator_max_age_days", 45), "list": cfg.get("list_max_age_days", 150)}.get(r.get("trust"))
+        max_age = {"aggregator": cfg.get("aggregator_max_age_days", 45), "list": cfg.get("list_max_age_days", 150),
+                   "company": cfg.get("company_max_age_days", 365)}.get(r.get("trust"))
         if max_age and posted and (now - posted).days > max_age:
             stats["too_old"] = stats.get("too_old", 0) + 1
             continue
