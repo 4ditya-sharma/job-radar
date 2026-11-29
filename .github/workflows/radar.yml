@@ -8,13 +8,15 @@ on:
   workflow_dispatch: {}   # adds the "Run workflow" button on the Actions tab
 
 permissions:
-  contents: write   # save data/jobs.json back to the repo
+  contents: write   # publish the results to the radar-data branch
   issues: write     # weekly summary issue (GitHub emails it to you)
 
 concurrency:
   group: job-radar
   cancel-in-progress: false
 
+# The code lives on main. The radar's output (data/jobs.json) and its memory (state/) live on a
+# separate branch, radar-data, which is replaced by a single commit every run, so main stays clean.
 jobs:
   radar:
     runs-on: ubuntu-latest
@@ -26,6 +28,28 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Load the radar's memory from the radar-data branch
+        run: |
+          if git ls-remote --exit-code --heads origin radar-data >/dev/null 2>&1; then
+            git fetch -q --depth 1 origin radar-data
+            rm -rf data state
+            git checkout FETCH_HEAD -- data state 2>/dev/null || echo "radar-data has no data/state yet"
+            git reset -q
+          else
+            echo "First run on the radar-data branch: starting from what main has"
+          fi
+
+      - name: Week number (for the company-list cache)
+        id: week
+        run: echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Reuse this week's copy of the company board lists
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: registry-${{ steps.week.outputs.week }}
+          restore-keys: registry-
+
       - name: Run the radar
         env:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
@@ -33,15 +57,35 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python radar.py
 
-      - name: Save the results
+      - name: Publish the results to the radar-data branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          pub="$RUNNER_TEMP/radar-data"
+          rm -rf "$pub" && mkdir -p "$pub"
+          cp -r data state "$pub"/
+          cd "$pub"
+          printf '# Job radar output\n\nWritten by the daily Job radar run on `main` and replaced every run. Do not edit by hand.\n\n- `data/jobs.json`: the current listings\n- `state/`: what the radar remembers between runs\n' > README.md
+          git init -q -b radar-data
           git config user.name "job-radar-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data state
-          if git diff --cached --quiet; then
-            echo "Nothing changed"
+          git add -A
+          git commit -q -m "Radar data $(date -u +%Y-%m-%d)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" radar-data
+          echo "Published to radar-data"
+
+      - name: Keep main clean (one-time move of data/ and state/ off main)
+        run: |
+          if git ls-files --error-unmatch data/jobs.json >/dev/null 2>&1; then
+            git config user.name "job-radar-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git rm -r -q --cached data state
+            grep -qx "data/" .gitignore 2>/dev/null || printf 'data/\nstate/\n' >> .gitignore
+            git add .gitignore
+            git commit -q -m "Move radar output to the radar-data branch"
+            git pull -q --rebase || true
+            git push -q
+            echo "Removed data/ and state/ from main"
           else
-            git commit -m "Radar update $(date -u +%Y-%m-%d)"
-            git pull --rebase --autostash || true
-            git push
+            echo "main is already clean"
           fi
