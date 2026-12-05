@@ -1,0 +1,86 @@
+Mentorship Program - Open Mainframe Project
+About Open Mainframe The Open Mainframe Project was founded in 2015, as a focal point for deployment and use of Linux and Open Source in a mainframe computing environment.
+Governing Board Composed of members both appointed and elected on a yearly basis, the board is responsible for overseeing business decisions and overall direction for the project.
+Ambassadors Ambassadors are individuals who are passionate about mainframe technology, recognized for their expertise and are willing to help others learn about it and the community.
+Technical Advisory Council The TAC directs and coordinates the activities and investments made in the technical community, providing a home and infrastructure for open source projects supporting the mainframe.
+Members From tech giants to innovative startups to academic institutions, learn more about the members organizations that support Open Mainframe Proejct and its mission.
+Contact Us Bring your open source initiative to the Open Mainframe Project or become a member.
+Marketing Committee This group creates awareness for the hosted projects and technical initiatives and builds the Open Mainframe Project brand.
+Leadership Leaders from the Linux Foundation focus on growing membership, creating a vendor-neutral environment for collaboration, raising awareness for the project.
+Our Projects Our Projects
+Mainframe Software Hub for Linux
+Linux Distribution Working Group
+OpenTelemetry on the Mainframe SIG
+OpenTelemetry on the Mainframe SIG
+Making Our Strong Community Stronger
+Modernization Working Group
+OpenTelemetry on the Mainframe SIG
+Working Groups WGs are non-code collaborations that explore a particular topic or create a cross-collaboration between projects, with a defined purpose and scope.
+Technical Community Resources Resources to learn best practices for participating in and contributing to Open Mainframe project communities.
+Landscape The interactive landscape is a tool for exploring the open source ecosystem in the mainframe and related industries.
+Services for Projects All services available to Open Mainframe Projects - from marketing to mentorship opportunities and legal services.
+Mainframe Software Hub for Linux | Open Mainframe Project
+Mainframes: The Next 60 Years
+GenevaERS: More Than Just A Reporting Solution
+Community Learn about the different ways you can participate with the Open Mainframe Project.
+Events Meet Open Mainframe ambassadors and contributors at virtual and in-person events all around the world.
+Slack Ask a question or join the conversation.
+Mailing Lists Get updates mailed to your inbox.
+Community Meetings Attend a meeting and get involved.
+Store Purchase your swag here.
+Zowe Conformance Program Any products, apps, or solution running Zowe in this program will have a high level of functionality, interoperability and user experience.
+Zowe Conformant Support Provider Program The program gives vendors the ability to showcase their Zowe support competencies.
+COBOL Training Course This course aims to educate and train the next generation of mainframers using introductory-level educational COBOL materials with modern tooling.
+Career Opportunities in Mainframe Check out the career opportunities from Open Mainframe Project member companies.
+Mentorship Program Learn valuable skills while contributing to the mainframe development community.
+Open Mainframe Project Summer 2026 Mentees and Mentors
+COBOL Programming Course T-Shirt
+News and Resources Newsroom
+News and Resources Bringing together the open source and mainframe conversation.
+Announcements Read the press releases and project announcements.
+Blog Catch up on the latest updates, trends and technical milestones.
+In the News Projects, ambassadors and more covered in the media.
+10th Anniversary of Open Mainframe Project Celebrate mainframe history with our Open Mainframe Project timeline
+Developer Resources An overview of the technical resources available free of charge for developers seeking to build for Linux on IBM Z.
+Mainframe Connect Your home for community, conversations and collaboration.
+The Open Mainframe on TechStrongTV This video series spotlights all aspects of Open Mainframe Project from the community, project and technology perspectives through diverse panel discussions.
+TFiR This video series spotlights projects, ambassadors and industry trends.
+Diversity and Inclusion in the Open Mainframe Ecosystem The MSCS Initiative produces webinars, articles and blogs about different DEI views, strategies, best practices and experiences.
+Videos Watch educational and informative presentations and videos from project leaders and ambassadors.
+Reports & White Papers Read the latest reports released by Open Mainframe and our projects.
+“I Am A Mainframer” Podcast
+Open Mainframe Project 10th Year Anniversary
+Diversity and Inclusion in the Open Mainframe Ecosystem
+Home » Community » Mentorship Program
+Learn valuable mainframe skills to launch your career while helping improve the state of Linux and Open Source on Mainframe development community.
+Through the Open Mainframe Project Mentorship Program, mentees will be able to….
+Expand their knowledge of mainframe technology
+Help contribute to open source projects that will make it easier for these infrastructure applications to run on mainframe.
+Learn crucial skills for a intern to be successful in a technology role within today’s enterprise, including but not limited to project planning, communication, problem solving, and scoping.
+Be exposed to potential employers which help them transition into their career path successfully.
+Learn more about the program and resources at internship resources repository.
+How to participate in the Mentorship Program
+For Higher Education Students
+Summer Mentorship Program
+The Open Mainframe Project funds mentees to complete projects during the LFX Mentorship terms.
+Upon successful completion of the mentorship, mentees are invited to present at an industry conference.
+The Open Mainframe Project provides a stipend for selected mentees.
+You can learn more about past mentees and projects to help understand the program.
+FIND MENTORSHIPS ON LFX MENTORSHIPS
+For Academic Institutions
+Mentorships for Class Credit
+Mentorships can also be done as a part of an academic class, such as a self-study or capstone program.
+Mentees should have their academic institution advisor or instructor contact the Open Mainframe Project Mentorship Program Administrator to coordinate on requirements needed to complete this.
+Summer Mentorships 2026: My LFX Mentorship Journey with Zowe
+Summer Mentorships 2026: Bridging Legacy and Modern Databases: My Midterm Journey in the Open Mainframe Project
+Summer Mentorships 2026: From “What Even Is a Mainframe?” to Speaking at Forge26
+Summer Mentorships 2026: Mainframe Modernization
+Summer Mentorships 2026: Twenty-three pull requests later – My LFX Mentorship with Zowe
+Summer Mentorships 2026: From Zero Mainframe Experience to Contributing Workflow APIs to Zowe
+Sign up for Our Newsletter
+Copyright © 2025 The Linux Foundation®.
+The Linux Foundation has registered trademarks and uses trademarks.
+For a list of trademarks of The Linux Foundation, please see our Trademark Usage page.
+Please refer to  Branding Guidelines  for name usage guidelines.
+Linux is a registered trademark of Linus Torvalds.
+Privacy Policy and Terms of Use .

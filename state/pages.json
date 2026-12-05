@@ -1,0 +1,294 @@
+{
+ "srfp": {
+  "hash": "29152b9a76e81c2eb4d26c4a51cd684f99226d96bf891ced80bd8042ae028c52",
+  "changedAt": "2026-12-05T10:42:03Z",
+  "lines": [
+   "Please note that the last date for uploading Letter of Recommendation (LoR) is 12.01.2027."
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "surge": {
+  "hash": "68ab10bd884e4fd2e6bcdddb2c920dc69924bd02c907bfc023ce7b0a80b5c1f5",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "iitm": {},
+ "epfl": {
+  "hash": "514f2a15f719991a89f3a2e477655f138c411cbaeea62b1fb83e4421de6826d8",
+  "changedAt": "2026-12-01T19:15:57Z",
+  "lines": [
+   "Next Deadline: 28th November 2027"
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "eth": {
+  "hash": "a54b5e57c6a6e46826084b73e4794a117aed75a080ed24b9737a7183c4fbcf1f",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "charpak": {
+  "hash": "9c8cbba27aa42bb6e93d811b847df8b23f9eee8c23dd66e28f345dd5fe191ced",
+  "changedAt": "2026-12-05T10:42:03Z",
+  "lines": [
+   "Results of the Charpak Exchange Scholarship 2021 (Spring session)"
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "utrip": {
+  "hash": "16c1aed0dd7d1a6e6bdd3925e0e12e1ab9430fc49743854b21100bf246631fa1",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "utsip": {
+  "hash": "01bf02e39d6be2ded89994045025ae5b8045cbf8a16856bb2e3516b06014045a",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "oist": {
+  "hash": "56a83ed74b312c2046c556f93d4b3d1d4763dd526945fc43925de6d7be548048",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "ntugcf": {
+  "hash": "ecf33a2668287b1076c32d37d22135aaf4c9a877bdf098076aeaa457f03e1835",
+  "changedAt": "2026-12-01T19:15:57Z",
+  "lines": [
+   "Quit Smoking: Start Your Smoke-Free Journey"
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "sipga": {
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "teep": {
+  "hash": "93c6e6a959db6defe643f9751e603ca222816bdc1aedc2126488268e7de7481c",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "cuhk": {},
+ "korea": {
+  "hash": "cbc15e8a1f381d162f42cbac71c516ecd3db09e0d49c814d34263110a3e00a8e",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "vinuni": {
+  "hash": "8dd579797795a78f4f174717ac33db8e4d06dfd234f0fd6e1febd6e8c2c9e225",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "viterbi": {
+  "hash": "f8b214205a9062bfd68f95ad175f45cb2b9e393eb0e61b343820515f7f1a136e",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "snbose": {
+  "hash": "ab97343384484338103323e89de2db8f5d5a6bf32729bff31e36dabb69d60b88",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "mitacs": {
+  "hash": "423cc63d0d47782dd85386a4131fdc8caf7b38b4918e21a0e866129ce721108e",
+  "changedAt": "2026-12-03T00:28:57Z",
+  "lines": [
+   ".row-middle\" data-mobile-force-width=\"body\" data-second-click=\"go\" data-document-click=\"collapse\" data-vertical-behaviour=\"standard\" data-breakpoint=\"768\" data-unbind=\"true\" data-…"
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "anu": {
+  "hash": "b294c260ef7bc3d757040ce0d55626f4591ec1c76d56e5e24127a5f600f12646",
+  "changedAt": "2026-12-04T03:10:53Z",
+  "lines": [
+   "News What real anti-racism looks like in health education"
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "lfx": {
+  "hash": "56d001f326cb7b1e144d96f65877a25eadc8a249ffda2fe44135c1373e28ec88",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "gsoc": {
+  "hash": "11438975d6769dd2b875acadd05e0f982c8487ded1a34ead11dfd53dbe0bbcf1",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "msri": {
+  "hash": "2b1aa59a412c0fcd9e59eb0273d3d3ea9e8755fee8e42a81ef491509875948ba",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "nats": {},
+ "w_mlh-fellowship": {
+  "hash": "0c0862ed7e45bb7b26fa8e1bcfb3b8bbbc7f8eaec5fc9f80f046ebcc4e837306",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_outreachy": {
+  "hash": "95a70ab1f57229d44a430e1d1287a5c3a27d474cd8578dee34fdf7b8b32b73e6",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_lfx-mentorship": {
+  "hash": "ef331a89d7be06d840e9d4c405b2e189b0f9ab7a68c08e4354e6537b6cc9a7a0",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_summer-of-bitcoin": {
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_hyperledger-mentorship-program": {
+  "hash": "d12673e7afba60f49fdd74afdcf8af7ff6a8cb5b0df9fb389bfe3886662e0183",
+  "changedAt": "2026-12-05T10:42:03Z",
+  "lines": [
+   "{\"serverDuration\": 9, \"requestCorrelationId\": \"8c1e72b8abb84f85b42aefa4894af2bb\"}"
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_open-mainframe-project-mentorship-progra": {
+  "hash": "fd2d826470e6b2026ead80f3f7d747c1655d29fb4d8c97ee829aca5cb3371156",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_oss-world-challenge": {},
+ "w_igalia-coding-experience-program": {
+  "hash": "53cbaabade635e9e564480093ace2b7713e0cdc010e2a6f72686a8c41ed6b9ce",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_fossee-summer-fellowship": {
+  "hash": "557ee48add5775a929ecb6fe6f18d395e9f8ef1b13db0352ddb25fbd73081901",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_jgec-winter-of-code": {
+  "hash": "ba977e8e181fd913347b6be9fe2926d5fed654e2aa64d086355aae74aab60894",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_njack-winter-of-code": {
+  "hash": "646ebd1316b216dfac101af15e185885ba1c8768b98cf7de4e65d334555b4c08",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_kharagpur-winter-of-code": {
+  "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_devscript-winter-of-code": {},
+ "w_delta-winter-of-code": {
+  "hash": "120188da41716a6bd1c8583b583779df5b45d7d46c9b2257b7f8e953f2ffa9c1",
+  "changedAt": "2026-12-04T03:10:53Z",
+  "lines": [
+   "HITCLUB winbet948.com – Cổng Game Chính Thức | Tải App Nhận Thưởng 100$",
+   "Link truy cập chính thức Hitclub: https://m.winbet948.com/",
+   "Bước 1: Truy cập vào trang chủ chính thức của: https://m.winbet948.com/ , sau đó chọn mục đăng ký hiển thị rõ ràng trên giao diện."
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_iiit-kalyani-winter-of-code": {},
+ "w_sih-smart-india-hackathon": {},
+ "w_mit-battle-of-codes": {},
+ "w_iit-bombay-summer-internship": {},
+ "w_foss-overflow-iit-bhilai": {
+  "hash": "2a50cdde0aa3ea70433822856162afc0e2fc90d3fb4d117427305a043d54452d",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_microsoft-reinforcement-learning-open-so": {
+  "hash": "fa9d9989fb1f737712cf12cc0ace14e24c0d1b9579165bd7d204204516f8943f",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_free-software-foundation-internship": {
+  "hash": "88f792306f3a774e00546a9d04bd1bafaffb23f9416394511538e7a5d188c1dc",
+  "changedAt": "2026-12-04T03:10:53Z",
+  "lines": [
+   "FSF's 2026 Ethical Tech Giving Guide is out"
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_python-software-foundation-fellowship-pr": {
+  "hash": "b4bbabb6cffd342dfee0b7f4d4a163f80ef4064ec9710dec10f0f3e9615ab4de",
+  "changedAt": "2026-12-01T19:15:57Z",
+  "lines": [
+   "Events taking place between March 1 and April 30, 2027 may also apply and will be given second priority.",
+   "Applications are now managed through Good Grants, the PSF's new grant management platform, which is integrated with psfmember.org.",
+   "PSF Meetup Pro Network Applications are Open"
+  ],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ },
+ "w_the-processing-foundation-fellowships": {
+  "hash": "100388dc6415a6d17cf12892e238afca813376e0cdb1b16b080a80c87bc95e96",
+  "changedAt": null,
+  "lines": [],
+  "checked": "2026-12-05T10:42:03Z",
+  "first": "2026-11-27T17:13:51Z"
+ }
+}

@@ -1,0 +1,39 @@
+Software What is Processing?
+Community Ways to Contribute
+Software What is Processing?
+Community Ways to Contribute
+Since 2013, the Processing Foundation Fellowship has supported emerging artists, educators, and coders in imagining more just and equitable relationships with technology.
+Network Gong Ensemble Archive performance by elekhlekha อีเหละเขละขละ
+“Where Has the Lake Gone?” is an immersive installation where experimental cartography articulates different scales and dimensions of Mexico City to tells its history from the perspective of its bodies of water.
+Originally built on a lake, the city currently suffers from constant droughts caused by uncontrolled growth and exploitation of its water resources.
+The installation will juxtapose archival information on urban mapping and infrastructure, historical and live data on climate information and water resources, and data produced experimentally for the installation.
+The project aims to make visible the environmental problems facing the city and their relationship to urban development.
+Body as Data: Enhancing the Luna Library for Real-Time Storytelling in Live Performances
+Ana María Cárdenas Gasca, Jiwon Ham, Payton Croskey
+Network Gong Ensemble Archive
+Maryam Kazeem, Jubril Olambiwonnu
+Aligning an Open Source Ethos
+Dorothy Howard, David Isaac Hecht
+Applying Restorative Practices to Develop an Openly Licensed Conflict Resolution System for Self-Organized Communities
+Ephemeral Experiments: Decoding Tendencies in Live Coding
+How do We Care for Each Other (Vì Mình Thương Nhau)
+p5.js in Brazilian Sign Language
+Ahnjili ZhuParris, Dan Xu, Colette Aliman, Alyssa Gersony
+Kendra Krueger, Zahra Hassan
+4LoveandScience: An inclusive STEM pedagogy toolkit
+Black Life in the Age of AI
+March 23, 2026 / 7 min read
+The Silence in the Glitch
+March 20, 2026 / 5 min read
+March 19, 2026 / 4 min read
+Celebrating 25 years of free and open-source creativity
+Join the mailing list to stay up to date
+GitHub Instagram LinkedIn YouTube RSS
+© 2026 Processing Foundation, a 501(c)(3) non-profit stewarding creative coding software since 2012.
+Site content licensed under CC BY-NC-SA 4.0 .
+Terms of Service Privacy Policy
+Celebrating 25 years of free and open-source creativity
+© 2026 Processing Foundation, a 501(c)(3) non-profit stewarding creative coding software since 2012.
+Site content licensed under CC BY-NC-SA 4.0 .
+Terms of Service Privacy Policy
+Join the mailing list to stay up to date
