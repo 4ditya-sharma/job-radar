@@ -1,0 +1,49 @@
+Internship - KAIST Visual AI Group
+Application Deadline: Nov 7, 2026 (Saturday), # KST.
+Internship Period: December 28, 2026 - February 26, 2027
+Application Deadline: Nov 7, 2026 (Saturday), # KST.
+Internship Period: December 28, 2026 - February 26, 2027
+Call for Internship (Winter 2026-2027)
+Application Deadline: Nov 7, 2026 (Saturday), # KST.
+Internship Period: December 28, 2026 - February 26, 2027
+Multimodal Generative Models
+Continuous and Discrete Diffusion and Flow Models
+Generative Modeling for Biological Data
+Protein and DNA Generation
+Variable-Length Generation
+Generative Policy Learning
+Vision-Language-Action (VLA) Models
+Online and Offline Diffusion Policy Learning
+Spatial Intelligence and Physical AI
+Embodied Question Answering
+3D Perception and Understanding
+As an intern, you'll have the opportunity to gain hands-on research experience in research while participating in the following activities:
+Project: A small-scale research project based on an idea provided by our group.
+Interns are also welcome to pitch their own ideas for the project.
+Weekly Meetings: In-depth discussions on technical papers led each week by two student presenters (including both graduate and undergraduate students).
+Paper Reading Groups: Lightweight meetings for briefly skimming through recent papers.
+To find more information about our group, visit the following:
+Minhyuk's recent talk slides
+Group introduction slides (June 2026)
+Introduction to Generative Models (Fall 2026)
+Machine Learning for 3D Data (Spring 2026)
+We're looking for students who have experience in developing any deep learning techniques.
+Candidates who have taken or audited the courses Introduction to Generative Models and/or Machine Learning for 3D Data will be preferred (though this is not required).
+Interns will be required to be physically present in our lab during the internship.
+Location: KAIST, KRAFTON SoC Building (E3-5), Rm 510, 291 Daehak-ro, Yuseong-gu, Daejeon, Korea #.
+Candidates who are available to continue the internship for the following semester will be preferred. (Remote work can be considered for the extension.)
+Interns will be expected to commit full-time to the internship for at least 8 weeks .
+Interns will be paid , and computing resources will be provided.
+Students enrolled in a university outside of Korea cannot be paid due to administrative restrictions.
+Click the ''Application Form'' button at the top.
+You'll need to prepare the following files:
+a copy of your transcript , and
+your CV/resume (including your previous experience in research, internship, or course projects, and your programming skills.
+Not required but recommended).
+Can non-KAIST students apply?
+But we cannot provide financial support for students enrolled in institutions outside Korea. (International students enrolled in universities in Korea are eligible.)
+Can non-KAIST students stay in a KAIST dormitory during the internship?
+Is it possible to take a break during the internship?
+Yes, a break of up to one week is allowed with prior discussion and approval.
+Visiting Student Researcher Program , although it is preferred for students who intend to undertake a longer-term internship (at least six months).
+Copyright © 2021 - 2026 KAIST Visual AI Group
