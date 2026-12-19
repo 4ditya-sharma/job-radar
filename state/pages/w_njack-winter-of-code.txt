@@ -1,0 +1,39 @@
+NJACK Winter of Code | IIT Patna
+NWoC (NJACK Winter of Code) is a program by NJACK (The Official Computer Science Club of IIT Patna) that
+helps students understand the paradigm of Open Source contribution and gives them real world software
+NWoC has officially become CodePeak!
+Visit the website of CodePeak here: https://www.codepeak.tech/
+Previous edition sponsored By:
+NJACK Winter of Code is an initiative by NJACK, IIT Patna, targeted at students who have never participated
+in Free or Open Source Software (FOSS) development before, as well as at those who have already become an
+expert in Open Source Development and are currently contributing to projects of any domain, say Web, Mobile,
+Machine Learning, Blockchain, IoT etc.
+It also aims to prepare them for bigger programs and opportunities like
+Google Summer of Code, Outreachy etc.
+NWoC (NJACK Winter of Code) is a program by NJACK (The Official Computer Science Club of IIT Patna) that helps students understand the paradigm of Open Source contribution and gives them real world software development experience.
+Participants can apply for the program either as a student or as a mentor.
+Mentors are selected through a
+The selected mentors propose projects, the best of which are chosen to be included in the
+Students work on these projects in their winter vacations.
+The mentors review the pull requests and
+the overall work on their project by various contributors throughout the coding period of the program.
+end of the coding period, the students are compared on the basis of most contributions.
+For more info, please download the student or mentor manual:
+Join our chat channel on Gitter over here .
+us on Facebook for all the latest updates.
+NJACK Winter of Code is released online and students and mentors are
+informed about the program.
+Interested mentors sign up on the website and optionally register their
+Interested students begin applying to the program.
+Mentors must register themselves by 22nd November, 2020.
+Organizing team selects projects and announces them.
+Registered students start contributing to selected projects.
+Students conclude with their contributions for the program.
+Follow NJACK, IIT Patna on Facebook and Twitter .
+Join the Gitter channel for updates.
+NWoC 2019 had over 40 projects to work upon.
+We had projects ranging from Web, App Development to Blockchain
+For the complete list of projects in NWoC 2019, please visit the Projects page.
+Previous edition sponsored by
+Tell your friends about NWoC
+done with fun - by © Uwe Chardon
